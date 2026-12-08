@@ -1,0 +1,15 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "Validson",
+  "description": "Typesafe validation for Scala 3 (JVM, Scala.js, Scala Native): derived validators for case classes and named tuples, with field-path errors for nested objects, sequences and options.",
+  "excludeFolders": ["scripts", ".github"],
+  "rules": [
+    "Use Scala 3 and import ba.sake.validson.*. Define a validator in the companion object: given Validator[T] = Validator.derived[T].notBlank(_.name).positive(_.age). Named tuples get a derived validator automatically.",
+    "Chain built-in checks on a Validator[T], each taking a field getter: min, max, between, positive, negative, nonNegative, nonPositive for numbers; notEmpty, notBlank, minLength, maxLength, exactLength, contains, matches(regex), email for strings; minItems, maxItems, allItems for collections. Use .and(_.field, predicate, \"message\") for custom rules.",
+    "Getters must be a plain field access like _.field: the error path is taken from the getter's source text.",
+    "Call value.validate to get Seq[ValidationError] (empty when valid), or value.validateOrThrow to get the value back or a ValidsonException carrying the errors.",
+    "ValidationError has path (e.g. $.items[0].name), msg and value. Nested case classes, Seq and Option fields are validated with their own Validator instances, and their paths are prefixed.",
+    "Types with no Validator instance validate as always valid, so .validate can be called on any value. Sum types are not supported by Validator.derived.",
+    "Validson has no dependency on Sharaf; in Sharaf apps, use Request.current.bodyJsonValidated[T], bodyFormValidated[T] or queryParamsValidated[T], which use Validson."
+  ]
+}
